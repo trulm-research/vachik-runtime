@@ -1,4 +1,4 @@
-//! Vachik voices from Rust: build.rs links the prebuilt library (scripts/fetch.sh), the FFI is declared here.
+//! Vachik voices from Rust: build.rs links the prebuilt library (scripts/setup.sh), the FFI is declared here.
 //!
 //!     cd examples/rust && cargo run --release -- MODEL_DIR "नमस्ते, आप कैसे हैं?" out.wav
 use std::ffi::{c_char, c_float, c_int, c_void, CStr, CString};

@@ -12,6 +12,6 @@ const pcm = voice.synth("नमस्ते, आप कैसे हैं?");
 voice.free();
 ```
 
-The `.wasm` files are build output: run `scripts/fetch.sh` in the repository root before `node test.mjs` or
+The `.wasm` engines are included here, next to `vachik.js`: `node test.mjs` checks them, and `npm pack` makes the package for
 `npm publish`. Voices are downloaded separately from https://huggingface.co/viswamaicoe. Full guide:
 [docs/INTEGRATION.md](../docs/INTEGRATION.md#javascript-nodejs-deno-bun-browsers).

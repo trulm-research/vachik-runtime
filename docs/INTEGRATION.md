@@ -1,7 +1,8 @@
 # Using the Vachik binaries from your language
 
-Everything here uses the prebuilt binaries; nothing is compiled from the engine's source. Run `scripts/fetch.sh` first
-(or unpack the release package for your platform as `vachik/` and copy the `.wasm` files into `js/`).
+Everything here uses the prebuilt binaries; nothing is compiled from the engine's source. Run `scripts/setup.sh` first:
+it copies this machine's binaries from `prebuilt/` to `vachik/`, where the commands below expect them. The WebAssembly
+engines are already in `js/`.
 
 The interface is the same everywhere:
 
@@ -72,7 +73,7 @@ pcm, err := v.Synth("नमस्ते", 0)            // []float32, 16 kHz mon
 ```
 
 The two `#cgo` lines at the top of `main.go` point at `include/` and `vachik/lib/`; change them when you copy the wrapper
-into your own module. To cross-compile, fetch the other platform's package (`VACHIK_PLATFORM=linux-arm64 scripts/fetch.sh`)
+into your own module. To cross-compile, select the other platform's binaries (`scripts/setup.sh linux-arm64`)
 and build with a matching C cross-compiler.
 
 ## Rust
@@ -94,8 +95,8 @@ library, or link `vachik_anu.dll` through `vachik_anu.lib`.
 ## JavaScript (Node.js, Deno, Bun, browsers)
 
 [`js/vachik.js`](../js/vachik.js) is one dependency-free ES module (with TypeScript types) around the WebAssembly engine;
-the same file runs in Node.js 18+, Deno, Bun and browsers. `scripts/fetch.sh` puts `vachik.wasm` (Anu + Spanda) and
-`vachik-anu.wasm` (Anu only, smaller) next to it. The release also has the whole `js/` folder as one installable package:
+the same file runs in Node.js 18+, Deno, Bun and browsers. `vachik.wasm` (Anu + Spanda) and
+`vachik-anu.wasm` (Anu only, smaller) are next to it. The release also has the whole `js/` folder as one installable package:
 `npm install ./vachik-VERSION.tgz`.
 
 ```bash
@@ -151,10 +152,9 @@ The module is ESM: from CommonJS use `const { loadEngine } = await import("vachi
 
 ## Android (Java / Kotlin)
 
-Download `vachik-runtime-VERSION-android.zip` from the release.
-
-1. Copy its `jniLibs/` folder to `app/src/main/jniLibs/` (arm64-v8a, armeabi-v7a, x86_64, x86).
-2. Copy `java/org/vachik/Vachik.java` (also [`android/Vachik.java`](../android/Vachik.java) here) to
+1. Copy [`prebuilt/android/jniLibs/`](../prebuilt/android/jniLibs) to `app/src/main/jniLibs/` (arm64-v8a, armeabi-v7a,
+   x86_64, x86).
+2. Copy [`android/Vachik.java`](../android/Vachik.java) to
    `app/src/main/java/org/vachik/`. The class must stay in the package `org.vachik`: the library's JNI functions carry that name.
 3. Ship a voice: put the model folder in the app's files directory and call `Vachik.open(dir)`, or read an Anu
    `model.safetensors` straight from assets and call `Vachik.openAnu(bytes, configJson)`.

@@ -1,4 +1,4 @@
-/* Vachik from C: text -> 16 kHz mono samples -> hello.raw (32-bit float). After scripts/fetch.sh, from the repository root:
+/* Vachik from C: text -> 16 kHz mono samples -> hello.raw (32-bit float). After scripts/setup.sh, from the repository root:
  *
  *   cc examples/c/hello.c -Ivachik/include vachik/lib/libvachik_anu.a -lm -o hello          (static: nothing to ship)
  *   ./hello path/to/vachik-anu-hindi-17K "नमस्ते, आप कैसे हैं?"

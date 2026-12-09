@@ -1,4 +1,4 @@
-// Links the prebuilt static library from ../../vachik/lib (scripts/fetch.sh puts it there); VACHIK_LIB_DIR overrides the folder.
+// Links the prebuilt static library from ../../vachik/lib (scripts/setup.sh puts it there); VACHIK_LIB_DIR overrides the folder.
 fn main() {
     let dir = std::env::var("VACHIK_LIB_DIR").unwrap_or_else(|_| format!("{}/../../vachik/lib", env!("CARGO_MANIFEST_DIR")));
     println!("cargo:rustc-link-search=native={dir}");

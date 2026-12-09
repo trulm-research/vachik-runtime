@@ -1,4 +1,4 @@
-"""Vachik voices from Python with ctypes (no compiler, no pip packages): needs the shared library (scripts/fetch.sh).
+"""Vachik voices from Python with ctypes (no compiler, no pip packages): needs the shared library (scripts/setup.sh).
 
     python3 examples/python/vachik.py MODEL_DIR "नमस्ते, आप कैसे हैं?" out.wav
 
@@ -19,7 +19,7 @@ def _library():
     for p in [os.environ.get("VACHIK_LIB"), root / "build" / name, root / "build/shared" / name, root / "vachik/lib" / name, name]:
         if p and (p == name or Path(p).exists()):
             return ctypes.CDLL(str(p))
-    raise OSError(f"{name} not found: run scripts/fetch.sh or set VACHIK_LIB")
+    raise OSError(f"{name} not found: run scripts/setup.sh or set VACHIK_LIB")
 
 
 _lib = _library()

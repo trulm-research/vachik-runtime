@@ -1,6 +1,5 @@
-# downloaded by scripts/fetch.sh: binaries live in the releases, not in the repository
+# written by scripts/setup.sh: a copy of prebuilt/PLATFORM for this machine
 vachik/
-js/*.wasm
 
 # demo pages built by web/build.py (they embed the voices)
 demo/

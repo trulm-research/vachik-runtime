@@ -14,7 +14,7 @@
 </head>
 <body>
 <!-- The smallest page using js/vachik.js. Serve the repository root over HTTP (modules do not load from file://):
-       scripts/fetch.sh && python3 -m http.server 8000        then open http://localhost:8000/examples/web/
+       python3 -m http.server 8000        then open http://localhost:8000/examples/web/
      Nothing is uploaded: the voice files you choose are read and spoken inside this tab. -->
 <h1>Vachik in the browser</h1>
 <p><label>Voice: choose all the files of one model folder (for Anu, <code>model.safetensors</code> is enough)<br>
@@ -33,7 +33,7 @@ let engine, voice, audio;
 try {
   engine = await loadEngine();
   say("Engine ready. Choose a voice.");
-} catch (e) { say("Cannot load the engine (run scripts/fetch.sh first): " + e.message, true); }
+} catch (e) { say("Cannot load the engine (js/vachik.wasm is missing): " + e.message, true); }
 
 $("files").onchange = async () => {
   try {

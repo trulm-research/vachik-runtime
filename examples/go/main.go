@@ -1,6 +1,6 @@
 // Vachik voices from Go with cgo, linked statically (the result is one self-contained binary).
 //
-//	scripts/fetch.sh                       # in the repository root: vachik/lib/libvachik_anu.a
+//	scripts/setup.sh                       # in the repository root: vachik/lib/libvachik_anu.a
 //	cd examples/go && go build -o vachik-go . && ./vachik-go MODEL_DIR "नमस्ते, आप कैसे हैं?" out.wav
 package main
 

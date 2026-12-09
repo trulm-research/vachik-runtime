@@ -8,26 +8,26 @@ What you download, in KB. Sizes are exact for every platform.
 
 | platform | package | `vachik-anu` | `vachik-anu-tiny` (Anu only) | shared library | static library |
 |---|---|---|---|---|---|
-| Linux x86_64 | 452 | 200 | 121 | 120 | 624 |
-| Linux arm64 | 426 | 184 | 121 | 101 | 563 |
-| Linux ARMv7 | 415 | 165 | 110 | 117 | 400 |
-| macOS x86_64 | 350 | 130 | 69 | 126 | 456 |
-| macOS arm64 | 335 | 152 | 103 | 151 | 429 |
-| Windows x86_64 | 488 | 234 | 148 | 226 | 385 |
-| Windows arm64 | 396 | 158 | 102 | 152 | 379 |
+| Linux x86_64 | 326 | 200 | 121 | 120 | 184 |
+| Linux arm64 | 309 | 184 | 121 | 101 | 143 |
+| Linux ARMv7 | 300 | 165 | 110 | 117 | 120 |
+| macOS x86_64 | 237 | 130 | 69 | 126 | 146 |
+| macOS arm64 | 233 | 152 | 103 | 151 | 143 |
+| Windows x86_64 | 413 | 234 | 148 | 226 | 192 |
+| Windows arm64 | 322 | 158 | 102 | 152 | 168 |
 
 The Linux tools are fully static (no libc needed on the target), which makes them larger than a dynamically linked
-build. The static libraries are not stripped.
+build.
 
 | other packages | size (KB) |
 |---|---|
 | `vachik.wasm` (Anu + Spanda) | 172 |
 | `vachik-anu.wasm` (Anu only) | 109 |
 | JavaScript package (`vachik-0.1.0.tgz`, both engines) | 137 |
-| Android `libvachik_jni.so`, arm64-v8a | 514 |
-| Android `libvachik_jni.so`, armeabi-v7a | 368 |
-| Android `libvachik_jni.so`, x86_64 | 532 |
-| Android `libvachik_jni.so`, x86 | 430 |
+| Android `libvachik_jni.so`, arm64-v8a | 118 |
+| Android `libvachik_jni.so`, armeabi-v7a | 84 |
+| Android `libvachik_jni.so`, x86_64 | 142 |
+| Android `libvachik_jni.so`, x86 | 144 |
 
 | voice (downloaded separately) | size (KB) |
 |---|---|

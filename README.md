@@ -6,7 +6,7 @@ no GPU, no network: text in, 16 kHz audio out.
 
 | | |
 |---|---|
-| **Download** | 335 - 488 KB per platform: command-line tools, static and shared library, headers |
+| **Download** | 233 - 413 KB per platform: command-line tools, static and shared library, headers |
 | **Smallest complete system** | 86 KB: one executable (69 KB) plus a Hindi voice (17 KB) |
 | **In the browser** | 109 KB WebAssembly engine (172 KB with Spanda) |
 | **Speed** | 11 - 51 times faster than real time on one arm64 core, no GPU |
@@ -15,22 +15,23 @@ no GPU, no network: text in, 16 kHz audio out.
 
 Measured on an Apple M2; details per platform and voice in [BENCHMARK.md](BENCHMARK.md).
 
-This repository holds what you need to *use* the engine: headers, language wrappers and examples. The binaries themselves
-are attached to the [releases](https://github.com/trulm-research/vachik-runtime/releases); nothing here needs compiling.
+This repository holds everything you need to *use* the engine: the binaries for every platform, headers, language
+wrappers and examples. Clone it and nothing needs compiling or downloading except a voice.
 
-| you want | download from the release | or |
-|---|---|---|
-| command-line tool, C library (Linux, macOS, Windows; x86_64 + arm) | `vachik-runtime-VERSION-PLATFORM.tar.gz` / `.zip` | `scripts/fetch.sh` |
-| Node.js / browser | `vachik-VERSION.tgz` (JavaScript package), or the bare `vachik-VERSION.wasm` | `scripts/fetch.sh` |
-| Android | `vachik-runtime-VERSION-android.zip` | |
+| you want | it is in |
+|---|---|
+| command-line tool, C library (Linux, macOS, Windows; x86_64 + arm) | [`prebuilt/PLATFORM/`](prebuilt) `bin/` and `lib/`, headers in [`include/`](include) |
+| Node.js / browser | [`js/`](js): `vachik.wasm` (Anu + Spanda), `vachik-anu.wasm` (Anu only) and the wrapper `vachik.js` |
+| Android | [`prebuilt/android/jniLibs/`](prebuilt/android/jniLibs) and [`android/Vachik.java`](android/Vachik.java) |
 
-`SHA256SUMS` in each release lists the checksum of every file.
+The same binaries are attached to each [release](https://github.com/trulm-research/vachik-runtime/releases) as one archive per platform, with
+a `SHA256SUMS` file, for those who want a single platform without cloning.
 
 ## Quick start
 
 ```bash
 git clone https://github.com/trulm-research/vachik-runtime && cd vachik-runtime
-scripts/fetch.sh                 # downloads this machine's package into vachik/ and the WebAssembly engines into js/
+scripts/setup.sh                                 # copies this machine's binaries from prebuilt/ to vachik/
 scripts/fetch_voice.sh vachik-anu-hindi-17K      # a voice from Hugging Face into models/
 vachik/bin/vachik-anu -m models/vachik-anu-hindi-17K -o hello.wav "नमस्ते, बताइए मैं आपकी क्या सहायता कर सकता हूँ?"
 ```
@@ -38,8 +39,8 @@ vachik/bin/vachik-anu -m models/vachik-anu-hindi-17K -o hello.wav "नमस्�
 Voices are separate downloads from https://huggingface.co/viswamaicoe. The engine supports twelve of them (Anu and
 Spanda families, Hindi and Telugu): [docs/VOICES.md](docs/VOICES.md) lists them and shows how to download them. Text must be in Hindi, Telugu or Kannada script (numbers, dates, `%` and `₹` are read out); Latin words are refused with a message.
 
-On Windows without a Unix shell, download `vachik-runtime-VERSION-windows-x86_64.zip` from the release page and unzip it
-as `vachik\`.
+On Windows without a Unix shell, use `prebuilt\windows-x86_64\bin\vachik-anu.exe` directly; for the examples, copy
+`prebuilt\windows-x86_64` to `vachik` and `include` to `vachik\include`.
 
 ## Browser demo
 
@@ -47,7 +48,6 @@ The complete demo page (voice picker, sample sentences, waveform, timing) as one
 WebAssembly engine and the voices embedded: nothing to serve, it opens with a double-click.
 
 ```bash
-scripts/fetch.sh                                                     # js/vachik.wasm, js/vachik-anu.wasm
 scripts/fetch_voice.sh demo                                          # the voices the pages embed, into models/
 python3 web/build.py models demo/vachik-anu-browser.html                # five Anu voices, ~490 KB
 python3 web/build.py --spanda models demo/vachik-spanda-browser.html    # three Spanda 1M + two Anu voices, ~4 MB
@@ -55,15 +55,17 @@ python3 web/build.py --spanda models demo/vachik-spanda-browser.html    # three 
 
 The pages embed the voices, so the voices' licences apply to the pages you publish.
 
-## What is in a platform package
+## What is in `prebuilt/PLATFORM`
 
 ```
 bin/vachik-anu            command-line tool, Anu + Spanda voices (static on Linux: no libraries needed)
 bin/vachik-anu-tiny       the same for Anu voices only, as small as possible
 lib/libvachik_anu.a       static library
 lib/libvachik_anu.so      shared library (.dylib on macOS; vachik_anu.dll + vachik_anu.lib on Windows)
-include/                  vachik_anu.h, vachik_spanda.h
 ```
+
+`PLATFORM` is `linux-x86_64`, `linux-arm64`, `linux-armv7`, `macos-x86_64`, `macos-arm64`, `windows-x86_64` or
+`windows-arm64`. The headers `vachik_anu.h` and `vachik_spanda.h` are in `include/`, the same for every platform.
 
 The Linux libraries need glibc 2.17 or newer (any distribution since 2014). macOS binaries are ad-hoc signed.
 
