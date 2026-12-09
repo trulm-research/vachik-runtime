@@ -26,14 +26,6 @@ clearer. All output is 16 kHz mono.
 Text must be in Devanagari (Hindi), Telugu or Kannada script; Kannada script is read with the Telugu sounds. The licence
 of each voice is stated on its Hugging Face page and applies to anything you ship that contains the voice.
 
-## Not supported
-
-| Repository | Why |
-|---|---|
-| `vachik-spanda-english-1M`, `vachik-spanda-english-5M` | the engine has no English text front end: Latin-script text is refused |
-| `vachik-bhava-indic-82M`, `vachik-bhava-indic-82M-full` | a different, much larger model family; use the Python `vachik` package |
-| `vachik-tts-sample` | a sample collection, not a model folder |
-
 ## Downloading
 
 ```bash

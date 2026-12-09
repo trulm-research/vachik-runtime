@@ -2,7 +2,18 @@
 
 Ready-to-use binaries of the Vachik text-to-speech engine: **Anu** (complete Hindi / Telugu voices in 17 - 105 KB of
 weights) and **Spanda** (the 1M / 5M voices). One small native library or WebAssembly module, no Python, no ONNX Runtime,
-no GPU, no network: text in, 16 kHz audio out, 10 - 50 times faster than real time on one core.
+no GPU, no network: text in, 16 kHz audio out.
+
+| | |
+|---|---|
+| **Download** | 335 - 488 KB per platform: command-line tools, static and shared library, headers |
+| **Smallest complete system** | 86 KB: one executable (69 KB) plus a Hindi voice (17 KB) |
+| **In the browser** | 109 KB WebAssembly engine (172 KB with Spanda) |
+| **Speed** | 11 - 51 times faster than real time on one arm64 core, no GPU |
+| **Memory** | 7 - 36 MB for the whole process, voice included |
+| **Dependencies** | none |
+
+Measured on an Apple M2; details per platform and voice in [BENCHMARK.md](BENCHMARK.md).
 
 This repository holds what you need to *use* the engine: headers, language wrappers and examples. The binaries themselves
 are attached to the [releases](https://github.com/trulm-research/vachik-runtime/releases); nothing here needs compiling.
@@ -25,8 +36,7 @@ vachik/bin/vachik-anu -m models/vachik-anu-hindi-17K -o hello.wav "नमस्�
 ```
 
 Voices are separate downloads from https://huggingface.co/viswamaicoe. The engine supports twelve of them (Anu and
-Spanda families, Hindi and Telugu): [docs/VOICES.md](docs/VOICES.md) lists them, the ones that are not supported, and
-how to download them. Text must be in Hindi, Telugu or Kannada script (numbers, dates, `%` and `₹` are read out); Latin words are refused with a message.
+Spanda families, Hindi and Telugu): [docs/VOICES.md](docs/VOICES.md) lists them and shows how to download them. Text must be in Hindi, Telugu or Kannada script (numbers, dates, `%` and `₹` are read out); Latin words are refused with a message.
 
 On Windows without a Unix shell, download `vachik-runtime-VERSION-windows-x86_64.zip` from the release page and unzip it
 as `vachik\`.
