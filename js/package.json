@@ -1,0 +1,18 @@
+{
+  "name": "vachik",
+  "version": "0.1.0",
+  "description": "Vachik text-to-speech voices (Hindi / Telugu, 17 KB - 5 MB models) for Node.js and browsers: a WebAssembly engine with no dependencies",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./vachik.js",
+  "types": "./vachik.d.ts",
+  "exports": {
+    ".": { "types": "./vachik.d.ts", "default": "./vachik.js" },
+    "./vachik.wasm": "./vachik.wasm",
+    "./vachik-anu.wasm": "./vachik-anu.wasm"
+  },
+  "files": ["vachik.js", "vachik.d.ts", "vachik.wasm", "vachik-anu.wasm", "README.md", "LICENSE", "NOTICE.md"],
+  "scripts": { "test": "node test.mjs" },
+  "engines": { "node": ">=18" },
+  "keywords": ["tts", "text-to-speech", "hindi", "telugu", "wasm", "webassembly"]
+}

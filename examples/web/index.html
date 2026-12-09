@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vachik in the browser</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+  textarea, button, input { font: inherit; }
+  textarea { width: 100%; box-sizing: border-box; }
+  #msg { min-height: 1.5em; color: #555; }
+  #msg.err { color: #b00020; }
+</style>
+</head>
+<body>
+<!-- The smallest page using js/vachik.js. Serve the repository root over HTTP (modules do not load from file://):
+       scripts/fetch.sh && python3 -m http.server 8000        then open http://localhost:8000/examples/web/
+     Nothing is uploaded: the voice files you choose are read and spoken inside this tab. -->
+<h1>Vachik in the browser</h1>
+<p><label>Voice: choose all the files of one model folder (for Anu, <code>model.safetensors</code> is enough)<br>
+  <input id="files" type="file" multiple></label></p>
+<p><textarea id="text" rows="3">नमस्ते, बताइए मैं आपकी क्या सहायता कर सकता हूँ?</textarea></p>
+<p><button id="speak" disabled>Speak</button> <a id="save" download="vachik.wav" hidden>Save WAV</a></p>
+<p id="msg">Loading the engine…</p>
+
+<script type="module">
+import { loadEngine, encodeWav, SAMPLE_RATE } from "../../js/vachik.js";
+
+const $ = (id) => document.getElementById(id);
+const say = (text, err = false) => { $("msg").textContent = text; $("msg").className = err ? "err" : ""; };
+let engine, voice, audio;
+
+try {
+  engine = await loadEngine();
+  say("Engine ready. Choose a voice.");
+} catch (e) { say("Cannot load the engine (run scripts/fetch.sh first): " + e.message, true); }
+
+$("files").onchange = async () => {
+  try {
+    const files = {};
+    for (const f of $("files").files) files[f.name] = await f.arrayBuffer();
+    if (voice) voice.free();
+    voice = engine.loadFiles(files);
+    $("speak").disabled = false;
+    say(voice.family === "anu" ? "Loaded an Anu voice." : "Loaded a Spanda voice.");
+  } catch (e) { voice = null; $("speak").disabled = true; say(e.message, true); }
+};
+
+$("speak").onclick = () => {
+  try {
+    const t0 = performance.now(), pcm = voice.synth($("text").value), ms = performance.now() - t0;
+    audio = audio || new AudioContext();
+    const buffer = audio.createBuffer(1, pcm.length, SAMPLE_RATE);
+    buffer.copyToChannel(pcm, 0);
+    const source = audio.createBufferSource();
+    source.buffer = buffer; source.connect(audio.destination); source.start();
+    URL.revokeObjectURL($("save").href);
+    $("save").href = URL.createObjectURL(new Blob([encodeWav(pcm)], { type: "audio/wav" }));
+    $("save").hidden = false;
+    say(`${(pcm.length / SAMPLE_RATE).toFixed(2)} s of audio in ${ms.toFixed(0)} ms.`);
+  } catch (e) { say(e.message, true); }
+};
+</script>
+</body>
+</html>

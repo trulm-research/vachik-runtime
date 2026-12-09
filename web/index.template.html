@@ -1,0 +1,234 @@
+<meta charset="utf-8">
+<title>@@TITLE@@</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ground:#F3F5F2; --panel:#FFFFFF; --ink:#1B2422; --muted:#5D6B67; --line:#D8DFDB;
+  --accent:#0F6B66; --accent-ink:#FFFFFF; --wave:#B9821C; --wave-soft:#E9D9B5; --bad:#A33B2B;
+  --budget-code:#0F6B66; --budget-voice:#B9821C;
+  --sans:"Noto Sans Devanagari","Noto Sans Telugu",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Tiro Devanagari Hindi","Noto Serif Devanagari",Georgia,serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#111715; --panel:#18201E; --ink:#E4EAE7; --muted:#97A5A0; --line:#2A3532;
+    --accent:#58BDB5; --accent-ink:#0B1412; --wave:#E0AE4C; --wave-soft:#3A3322; --bad:#F08A78;
+    --budget-code:#58BDB5; --budget-voice:#E0AE4C; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#111715; --panel:#18201E; --ink:#E4EAE7; --muted:#97A5A0; --line:#2A3532;
+  --accent:#58BDB5; --accent-ink:#0B1412; --wave:#E0AE4C; --wave-soft:#3A3322; --bad:#F08A78;
+  --budget-code:#58BDB5; --budget-voice:#E0AE4C; color-scheme:dark;
+}
+body{background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding-inline:16px;padding-block:28px 48px;display:grid;gap:22px}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0;text-wrap:balance}
+.lede{margin:6px 0 0;color:var(--muted);max-width:62ch}
+.budget{display:grid;gap:8px}
+.bar{display:flex;height:14px;border-radius:3px;overflow:hidden;background:var(--line)}
+.bar span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.legend b{color:var(--ink);font-weight:500}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:14px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+label{display:grid;gap:4px;font-size:12.5px;color:var(--muted);letter-spacing:.02em}
+select,textarea,input[type=range]{font:inherit;color:var(--ink)}
+select{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 9px;min-width:0;max-width:100%}
+textarea{width:100%;box-sizing:border-box;min-height:92px;resize:vertical;background:var(--ground);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:17px;line-height:1.6}
+.speed{flex:1 1 160px}
+.speed output{font-family:var(--mono);color:var(--ink)}
+button{font:inherit;cursor:pointer;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 12px}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600;padding:9px 22px}
+button:disabled{opacity:.55;cursor:progress}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font-size:13.5px;padding:5px 10px;border-radius:999px;max-width:100%;text-align:left}
+canvas{width:100%;height:84px;display:block;background:var(--ground);border-radius:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.stat{display:grid;gap:2px}
+.stat span{font-size:12px;color:var(--muted);letter-spacing:.03em}
+.stat b{font-family:var(--mono);font-weight:500;font-size:16px;font-variant-numeric:tabular-nums}
+.msg{font-size:13.5px;color:var(--muted);min-height:1.4em;margin:0}
+.msg.err{color:var(--bad)}
+.notes{font-size:13px;color:var(--muted);display:grid;gap:6px}
+.notes p{margin:0;max-width:72ch}
+code{font-family:var(--mono);font-size:.92em}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>नमस्ते, from inside your browser tab</h1>
+    <p class="lede">A complete Hindi and Telugu text-to-speech engine compiled to WebAssembly. Text becomes phones, durations, pitch and a waveform right here: nothing is sent anywhere, and there is no model download beyond what this page already holds.</p>
+  </header>
+
+  <section class="budget" aria-label="Size of what runs">
+    <div class="bar" id="bar"></div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="panel">
+    <div class="row">
+      <label for="voice">Voice
+        <select id="voice"></select>
+      </label>
+      <label class="speed" for="speed">Speed <output id="speedv">1.00×</output>
+        <input id="speed" type="range" min="0.6" max="1.6" step="0.05" value="1">
+      </label>
+    </div>
+    <label for="text">Text (Hindi or Telugu script; numbers are read out)
+      <textarea id="text">नमस्ते, कस्टमर केयर में आपका स्वागत है। बताइए, मैं आपकी क्या सहायता कर सकता हूँ?</textarea>
+    </label>
+    <div class="chips" id="chips"></div>
+    <div class="row">
+      <button class="primary" id="speak" type="button" disabled>Loading engine…</button>
+      <button id="again" type="button" disabled>Play again</button>
+    </div>
+    <p class="msg" id="msg" role="status"></p>
+    <canvas id="wave" aria-label="Waveform of the last utterance"></canvas>
+    <div class="stats">
+      <div class="stat"><span>AUDIO</span><b id="s-audio">–</b></div>
+      <div class="stat"><span>SYNTHESIS TIME</span><b id="s-time">–</b></div>
+      <div class="stat"><span>FASTER THAN REAL TIME</span><b id="s-rtf">–</b></div>
+      <div class="stat"><span>VOICE WEIGHTS</span><b id="s-voice">–</b></div>
+    </div>
+  </section>
+
+  <section class="notes">
+    <p><b>What is running:</b> vachik-c, a dependency-free C99 runtime, compiled with Zig to <code>wasm32-wasi</code>. It reads each voice's weights directly (Anu: packed 1-bit / 4-bit tensors; Spanda: int8 ONNX graphs, without any ONNX runtime), runs a PiVo-style acoustic model and a vocoder (Anu: a learned source-filter head; Spanda: FARGAN) at 16 kHz, and matches the Python runtime to within inaudible differences.</p>
+    <p id="vnote"></p>
+    <p><b>Limits:</b> Latin text is refused rather than guessed; numbers, ₹ and % are read out in Hindi or Telugu; Kannada script is read with the Telugu rules.</p>
+  </section>
+</div>
+
+<script id="wasm-b64" type="application/octet-stream">@@WASM@@</script>
+<script id="voices-json" type="application/json">@@VOICES@@</script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const b64 = s => Uint8Array.from(atob(s.trim()), c => c.charCodeAt(0));
+  const kb = n => (n / 1024).toFixed(1) + " KB";
+  const VOICES = JSON.parse($("voices-json").textContent);
+  const WASM = b64($("wasm-b64").textContent);
+  const SAMPLES = {
+    hi: ["नमस्ते, कस्टमर केयर में आपका स्वागत है। बताइए, मैं आपकी क्या सहायता कर सकता हूँ?",
+         "आपका रिफ़ंड पाँच कार्यदिवसों में आपके खाते में आ जाएगा।",
+         "आपकी किस्त की राशि ₹2,400 है, जो 10/01/2027 तक जमा करनी है।"],
+    te: ["నమస్కారం, మీ ఆర్డర్ రేపటికి చేరుతుంది. ఇంకేమైనా సహాయం కావాలా?",
+         "మీ ఫిర్యాదు నమోదు చేయబడింది. మా బృందం త్వరలో మిమ్మల్ని సంప్రదిస్తుంది.",
+         "దయచేసి లైన్‌లో ఉండండి, మీ కాల్ ముఖ్యమైనది.",
+         "మీ బిల్లు మొత్తం ₹1,250, చెల్లింపు గడువు 15/01/2027."]
+  };
+
+  // ---- minimal WASI: the engine reads no files in the browser; only environ / clock / stderr are touched
+  let mem = null;
+  const dv = () => new DataView(mem.buffer);
+  const wasi = {
+    environ_sizes_get(c, s) { dv().setUint32(c, 0, true); dv().setUint32(s, 0, true); return 0; },
+    environ_get() { return 0; },
+    args_sizes_get(c, s) { dv().setUint32(c, 0, true); dv().setUint32(s, 0, true); return 0; },
+    args_get() { return 0; },
+    clock_time_get(id, prec, out) { dv().setBigUint64(out, BigInt(Math.round(performance.now() * 1e6)), true); return 0; },
+    fd_write(fd, iovs, n, written) {
+      let total = 0, text = "";
+      for (let i = 0; i < n; i++) {
+        const p = dv().getUint32(iovs + 8 * i, true), l = dv().getUint32(iovs + 8 * i + 4, true);
+        text += new TextDecoder().decode(new Uint8Array(mem.buffer, p, l)); total += l;
+      }
+      dv().setUint32(written, total, true); if (text.trim()) console.log("[vachik]", text.trim()); return 0;
+    },
+    fd_prestat_get() { return 8; },                                   // EBADF: no pre-opened directories (ends libc's probe)
+    proc_exit(code) { throw new Error("engine exited with code " + code); }
+  };
+  const imports = { wasi_snapshot_preview1: new Proxy(wasi, { get: (t, k) => t[k] || (() => 52) }) };   // 52 = ENOSYS
+
+  let ex = null, handles = {}, last = null;
+  const cstr = s => { const b = new TextEncoder().encode(s + "\0"), p = ex.va_alloc(b.length); new Uint8Array(mem.buffer, p, b.length).set(b); return p; };
+  const readStr = p => { const u = new Uint8Array(mem.buffer, p); let e = 0; while (u[e]) e++; return new TextDecoder().decode(u.subarray(0, e)); };
+
+  function budget(voiceKey) {
+    const v = VOICES[voiceKey], code = WASM.length, voice = v.bytes, total = code + voice;
+    $("bar").innerHTML = `<span style="width:${100 * code / total}%;background:var(--budget-code)"></span><span style="width:${100 * voice / total}%;background:var(--budget-voice)"></span>`;
+    $("legend").innerHTML = `<span><i style="background:var(--budget-code)"></i>engine (WebAssembly) <b>${kb(code)}</b></span>` +
+      `<span><i style="background:var(--budget-voice)"></i>${v.label} weights <b>${kb(voice)}</b></span><span>total <b>${kb(total)}</b></span>`;
+    $("s-voice").textContent = kb(voice);
+    $("vnote").innerHTML = "<b>Voice:</b> " + v.note;
+  }
+
+  function voiceHandle(key) {
+    if (handles[key]) return handles[key];
+    const v = VOICES[key], put = bytes => { const p = ex.va_alloc(bytes.length); new Uint8Array(mem.buffer, p, bytes.length).set(bytes); return p; };
+    let h;
+    if (v.family === "spanda") {                                       // four ONNX graphs + config.json + tokenizer.json
+      const g = ["encoder", "decoder", "conditioning", "vocoder_step"].map(n => b64(v.files[n]));
+      const ps = g.map(put), c = cstr(v.config), t = cstr(v.tokenizer);
+      h = ex.vs_load(ps[0], g[0].length, ps[1], g[1].length, ps[2], g[2].length, ps[3], g[3].length, c, t);
+      ps.forEach(p => ex.va_free(p)); ex.va_free(c); ex.va_free(t);
+    } else {
+      const bytes = b64(v.b64), p = put(bytes);
+      h = ex.va_load(p, bytes.length, 0); ex.va_free(p);
+    }
+    if (!h) throw new Error(readStr(ex.va_error()));
+    return (handles[key] = h);
+  }
+
+  function chips() {
+    const lang = VOICES[$("voice").value].lang;
+    $("chips").innerHTML = "";
+    SAMPLES[lang].forEach(s => { const b = document.createElement("button"); b.type = "button"; b.textContent = s; b.onclick = () => { $("text").value = s; }; $("chips").appendChild(b); });
+  }
+
+  function draw(pcm) {
+    const c = $("wave"), r = c.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    c.width = Math.max(1, r.width * dpr); c.height = r.height * dpr;
+    const g = c.getContext("2d"), W = c.width, H = c.height, css = getComputedStyle(document.documentElement);
+    g.clearRect(0, 0, W, H); g.fillStyle = css.getPropertyValue("--wave").trim();
+    const step = pcm.length / W;
+    for (let x = 0; x < W; x++) {
+      let lo = 1, hi = -1; const a = Math.floor(x * step), b = Math.min(pcm.length, Math.floor((x + 1) * step) + 1);
+      for (let i = a; i < b; i++) { const v = pcm[i]; if (v < lo) lo = v; if (v > hi) hi = v; }
+      const y0 = (1 - hi) * H / 2, y1 = (1 - lo) * H / 2; g.fillRect(x, y0, 1, Math.max(1, y1 - y0));
+    }
+  }
+
+  let actx = null;
+  function play(pcm) {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const buf = actx.createBuffer(1, pcm.length, 16000); buf.copyToChannel(pcm, 0);
+    const src = actx.createBufferSource(); src.buffer = buf; src.connect(actx.destination); src.start();
+  }
+
+  function speak() {
+    const msg = $("msg"); msg.className = "msg";
+    try {
+      const key = $("voice").value, h = voiceHandle(key), t = cstr($("text").value), sp = parseFloat($("speed").value);
+      const synth = VOICES[key].family === "spanda" ? ex.vs_synth : ex.va_synth;
+      const t0 = performance.now(), n = synth(h, t, sp), ms = performance.now() - t0; ex.va_free(t);
+      if (n < 0) { msg.className = "msg err"; msg.textContent = readStr(ex.va_error()); return; }
+      last = new Float32Array(mem.buffer, ex.va_audio(), n).slice();
+      const secs = n / 16000;
+      $("s-audio").textContent = secs.toFixed(2) + " s"; $("s-time").textContent = ms.toFixed(0) + " ms"; $("s-rtf").textContent = (secs / (ms / 1000)).toFixed(0) + "×";
+      msg.textContent = `Synthesised in this tab with ${VOICES[$("voice").value].label}.`;
+      draw(last); play(last); $("again").disabled = false;
+    } catch (e) { msg.className = "msg err"; msg.textContent = "The engine stopped: " + e.message; }
+  }
+
+  WebAssembly.instantiate(WASM, imports).then(({ instance }) => {
+    ex = instance.exports; mem = ex.memory; if (ex._initialize) ex._initialize();
+    const sel = $("voice");
+    Object.entries(VOICES).forEach(([k, v]) => { const o = document.createElement("option"); o.value = k; o.textContent = `${v.label} · ${kb(v.bytes)}`; sel.appendChild(o); });
+    sel.onchange = () => { budget(sel.value); chips(); const lang = VOICES[sel.value].lang; $("text").value = SAMPLES[lang][0]; };
+    budget(sel.value); chips();
+    $("speak").disabled = false; $("speak").textContent = "Speak";
+    $("speak").onclick = () => { $("speak").disabled = true; $("msg").className = "msg"; $("msg").textContent = "Synthesising…";
+                                  setTimeout(() => { speak(); $("speak").disabled = false; }, 30); };
+    $("again").onclick = () => last && play(last);
+    $("speed").oninput = () => { $("speedv").textContent = parseFloat($("speed").value).toFixed(2) + "×"; };
+    $("msg").textContent = "Engine ready: " + kb(WASM.length) + " of WebAssembly, compiled in your browser.";
+  }).catch(e => { $("msg").className = "msg err"; $("msg").textContent = "This browser could not start the engine: " + e.message; });
+})();
+</script>

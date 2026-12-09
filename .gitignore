@@ -1,0 +1,21 @@
+# downloaded by scripts/fetch.sh: binaries live in the releases, not in the repository
+vachik/
+js/*.wasm
+
+# demo pages built by web/build.py (they embed the voices)
+demo/
+
+# voices downloaded by scripts/fetch_voice.sh
+models/
+
+# build and run output
+*.wav
+*.raw
+*.o
+*.class
+hello
+vachik-go
+examples/rust/target/
+examples/rust/Cargo.lock
+__pycache__/
+.DS_Store
