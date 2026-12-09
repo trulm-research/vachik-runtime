@@ -44,16 +44,40 @@ On Windows without a Unix shell, use `prebuilt\windows-x86_64\bin\vachik-anu.exe
 
 ## Browser demo
 
-The complete demo page (voice picker, sample sentences, waveform, timing) as one self-contained HTML file with the
-WebAssembly engine and the voices embedded: nothing to serve, it opens with a double-click.
+Two demo pages show the engine running entirely inside a browser tab. Each is one self-contained HTML file with the
+WebAssembly engine and the voices embedded: no server, no installation, and nothing you type leaves the page.
+
+| page | voices | size |
+|---|---|---|
+| `demo/vachik-anu-browser.html` | five Anu voices (Hindi 17K, 53K, 105K binary; Telugu 17K, 53K) | 496 KB |
+| `demo/vachik-spanda-browser.html` | three Spanda 1M voices (Hindi, Hindi call-centre, Telugu call-centre) plus two Anu voices | 4.2 MB |
+
+**1. Build the pages** (needs Python 3 and `curl`; about 3 MB of voices are downloaded once):
 
 ```bash
-scripts/fetch_voice.sh demo                                          # the voices the pages embed, into models/
-python3 web/build.py models demo/vachik-anu-browser.html                # five Anu voices, ~490 KB
-python3 web/build.py --spanda models demo/vachik-spanda-browser.html    # three Spanda 1M + two Anu voices, ~4 MB
+scripts/fetch_voice.sh demo
+python3 web/build.py models demo/vachik-anu-browser.html
+python3 web/build.py --spanda models demo/vachik-spanda-browser.html
 ```
 
-The pages embed the voices, so the voices' licences apply to the pages you publish.
+**2. Open a page**: double-click the file, or from a terminal:
+
+```bash
+open demo/vachik-anu-browser.html          # macOS
+xdg-open demo/vachik-anu-browser.html      # Linux
+start demo\vachik-anu-browser.html         # Windows
+```
+
+Use `demo/vachik-spanda-browser.html` in the same way for the Spanda page. Any current browser works (Chrome, Edge,
+Firefox, Safari), also offline.
+
+**3. Try it**: choose a voice, type or pick a sentence in Hindi or Telugu script, and press **Speak**. The page shows
+the waveform, how long the audio is and how long it took to compute; **Play again** repeats the last result.
+
+The pages embed the voices, so the voices' licences apply to any copy of a page you publish.
+
+To use the engine in your own page or application instead (JavaScript, C, Python, Go, Rust, Android), see
+[docs/INTEGRATION.md](docs/INTEGRATION.md).
 
 ## What is in `prebuilt/PLATFORM`
 
